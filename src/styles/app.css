@@ -99,3 +99,70 @@ html[dir="rtl"] .demo-oracle-icon {
   .float-right {
     float: right;
   }
+
+  /* Responsive Navigation Styles */
+  .oj-web-applayout-header-controls {
+    padding: 1rem;
+    border-bottom: 1px solid var(--oj-core-divider-color);
+  }
+
+  .drawer-content {
+    min-width: 12.5rem;
+    height: 100%;
+    background-color: var(--oj-core-bg-color-1);
+  }
+
+  .drawer-header {
+    display: flex;
+    padding: 0.3rem 1rem 0 1rem;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--oj-core-divider-color);
+  }
+
+  .drawer-header h6 {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  /* Ensure drawer layout takes full height */
+  .oj-web-applayout-page {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .oj-web-applayout-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Navigation list styling in drawer */
+  .drawer-content oj-navigation-list ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .drawer-content oj-navigation-list li {
+    border-bottom: 1px solid var(--oj-core-divider-color);
+  }
+
+  .drawer-content oj-navigation-list a {
+    display: block;
+    padding: 1rem;
+    text-decoration: none;
+    color: var(--oj-core-text-color-primary);
+    transition: background-color 0.2s ease;
+  }
+
+  .drawer-content oj-navigation-list a:hover {
+    background-color: var(--oj-core-bg-color-2);
+  }
+
+  .drawer-content oj-navigation-list a:focus {
+    outline: 2px solid var(--oj-core-color-brand-primary);
+    outline-offset: -2px;
+  }
+
