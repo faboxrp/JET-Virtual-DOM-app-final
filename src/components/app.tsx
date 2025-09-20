@@ -13,7 +13,8 @@ import CoreRouter = require('ojs/ojcorerouter');
 import UrlParamAdapter = require('ojs/ojurlparamadapter');
 import { Header } from "./header";
 import { Footer } from "./footer";
-import RouterContentContainer from "./RouterContent/RouterContentContainer";
+import RouterContainer from "../routing/RouterContainer";
+import { getCoreRouterRoutes } from "../routing/routes";
 import "oj-c/drawer-layout";
 import "ojs/ojnavigationlist";
 
@@ -26,15 +27,8 @@ export const App = registerCustomElement(
   "app-root",
   ({ appName = "Avance de Obra - Zidko S.A.", userLogin = "admin@zidko.com" }: Props) => {
 
-    // Router setup
-    const routes = [
-      { path: '', redirect: 'dashboard' },
-      { path: 'dashboard', detail: { label: 'Dashboard', iconClass: 'oj-ux-ico-bar-chart' } },
-      { path: 'incidents', detail: { label: 'Incidents', iconClass: 'oj-ux-ico-fire' } },
-      { path: 'customers', detail: { label: 'Customers', iconClass: 'oj-ux-ico-contact-group' } },
-      { path: 'about', detail: { label: 'About', iconClass: 'oj-ux-ico-information-s' } },
-      { path: 'employees', detail: { label: 'Employees', iconClass: 'oj-ux-ico-employee' } }
-    ];
+    // Router setup - centralized configuration
+    const routes = getCoreRouterRoutes();
 
     const [router] = useState(() => new CoreRouter(routes, {
       urlAdapter: new UrlParamAdapter()
@@ -57,7 +51,7 @@ export const App = registerCustomElement(
         />
 
         <main class="oj-web-applayout-content oj-web-applayout-max-width">
-          <RouterContentContainer router={router} />
+          <RouterContainer router={router} />
         </main>
 
         <Footer />

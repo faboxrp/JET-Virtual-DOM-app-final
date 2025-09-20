@@ -9,6 +9,7 @@ import { useRef, useState, useEffect } from "preact/hooks";
 import * as ResponsiveUtils from "ojs/ojresponsiveutils";
 import { TabData } from 'oj-c/tab-bar';
 import CoreRouter = require('ojs/ojcorerouter');
+import { getNavigationData } from "../routing/routes";
 import "ojs/ojtoolbar";
 import "ojs/ojmenu";
 import "ojs/ojbutton";
@@ -17,11 +18,6 @@ import "oj-c/tab-bar";
 import "oj-c/drawer-layout";
 import "ojs/ojnavigationlist";
 
-type RouteConfig = {
-  path: string;
-  detail?: { label: string; iconClass: string; };
-  redirect?: string;
-};
 
 type Props = Readonly<{
   appName: string;
@@ -37,14 +33,8 @@ export function Header({ appName, userLogin, router }: Props) {
   const [currentRoute, setCurrentRoute] = useState<string>('dashboard');
 
 
-  // Derive navData from router configuration
-  const navData: TabData<string>[] = (router as any)._routes
-    .filter((route: RouteConfig) => route.detail && route.path !== '') // Only routes with detail and non-empty path (skip redirects)
-    .map((route: RouteConfig) => ({
-      itemKey: route.path,
-      label: route.detail!.label,
-      icon: { type: 'class' as const, class: route.detail!.iconClass }
-    }));
+  // Get navigation data from centralized configuration
+  const navData: TabData<string>[] = getNavigationData();
 
   useEffect(() => {
     mediaQueryRef.current.addEventListener("change", handleMediaQueryChange);
