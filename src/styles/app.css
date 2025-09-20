@@ -6,163 +6,142 @@
         This is where any of your application specific styles should be included
 */
 .demo-oracle-icon {
-    width:137px;
-    height:18px
+  width: 137px;
+  height: 18px
 }
 
 .demo-oracle-icon:before {
-    content:url("images/oracle_logo.svg")
+  content: url("images/oracle_logo.svg")
 }
 
 html:not([dir="rtl"]) .demo-oracle-icon {
-    padding-right:4px
+  padding-right: 4px
 }
 
 html[dir="rtl"] .demo-oracle-icon {
-    padding-left:4px
+  padding-left: 4px
 }
 
 .demo-oracle-icon:before {
-    display:inline
+  display: inline
 }
 
 .demo-appheader-avatar {
-    width:24px;
-    height:24px
+  width: 24px;
+  height: 24px
 }
 
 .demo-appheader-avatar:before {
-    content:url("images/avatar_24px.png")
+  content: url("images/avatar_24px.png")
 }
-@media (-webkit-min-device-pixel-ratio: 1.5), (min-resolution: 144dpi), (min-resolution: 1.5dppx) {
-    .demo-appheader-avatar:before {
-        content:url("images/avatar_24px_2x.png");
-        -webkit-transform:translate(-25%, -25%) scale(0.5);
-        transform:translate(-25%, -25%) scale(0.5)
-    }
+
+@media (-webkit-min-device-pixel-ratio: 1.5),
+(min-resolution: 144dpi),
+(min-resolution: 1.5dppx) {
+  .demo-appheader-avatar:before {
+    content: url("images/avatar_24px_2x.png");
+    -webkit-transform: translate(-25%, -25%) scale(0.5);
+    transform: translate(-25%, -25%) scale(0.5)
+  }
 }
 
 .selectSingleStyle {
-    max-width:20em
- }
- 
- .chartStyle {
-    max-width:500px;
-    width:100%;
-    height:350px;
- }
+  max-width: 20em
+}
 
- .item-display {
-    width: 100%;
-    height: 100%;
-    max-height: 500px;
-    overflow-x: hidden;
-    overflow-y: auto;
-  }
-  
-  .no-wrap {
-    flex-wrap: nowrap;
-  }
+.chartStyle {
+  max-width: 500px;
+  width: 100%;
+  height: 350px;
+}
 
-  .li-item {
-    list-style-type: none;
-    font-size: 1rem;
-    font-weight: 500;
-  }
+.item-display {
+  width: 100%;
+  height: 100%;
+  max-height: 500px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
 
-  .demo-thumbnail {
-    border-radius: 5px;
-    background-size: 40px 40px;
-    background-repeat: no-repeat;
-    min-width: 40px;
-    min-height: 40px;
-    max-width: 40px;
-    margin-right: 10px;
+.no-wrap {
+  flex-wrap: nowrap;
+}
+
+.li-item {
+  list-style-type: none;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.demo-thumbnail {
+  border-radius: 5px;
+  background-size: 40px 40px;
+  background-repeat: no-repeat;
+  min-width: 40px;
+  min-height: 40px;
+  max-width: 40px;
+  margin-right: 10px;
 }
 
 .hr-margin {
-    margin-top: 12px;
-  }
+  margin-top: 12px;
+}
 
-  .data-name {
-    font-size: 20px;
-    font-weight: bolder;
-  }
+.data-name {
+  font-size: 20px;
+  font-weight: bolder;
+}
 
-  .data-desc {
-    font-size: 14px;
-    font-weight: 400;
-    font-style: italic;
-    margin-bottom: 10px;
-  }
+.data-desc {
+  font-size: 14px;
+  font-weight: 400;
+  font-style: italic;
+  margin-bottom: 10px;
+}
 
-  .float-right {
-    float: right;
-  }
+.float-right {
+  float: right;
+}
 
-  /* Responsive Navigation Styles */
-  .oj-web-applayout-header-controls {
-    padding: 1rem;
-    border-bottom: 1px solid var(--oj-core-divider-color);
-  }
+.drawer-content {
+  min-width: 12.5rem;
+  height: 100%;
+  background-color: var(--oj-core-bg-color-1);
+}
 
-  .drawer-content {
-    min-width: 12.5rem;
-    height: 100%;
-    background-color: var(--oj-core-bg-color-1);
-  }
+.drawer-header {
+  display: flex;
+  padding: 0.3rem 1rem 0 1rem;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--oj-core-divider-color);
+}
 
-  .drawer-header {
-    display: flex;
-    padding: 0.3rem 1rem 0 1rem;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid var(--oj-core-divider-color);
-  }
+.drawer-header h6 {
+  margin: 0;
+  font-weight: 600;
+}
 
-  .drawer-header h6 {
-    margin: 0;
-    font-weight: 600;
-  }
+/* Drawer Layout Styles - Following Oracle JET Core example */
+.drawer-start {
+  min-width: 12.5rem;
+  height: 100%;
+}
 
-  /* Ensure drawer layout takes full height */
-  .oj-web-applayout-page {
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
-  }
+.drawer-start .drawer-header {
+  display: flex;
+  padding: 0.3rem 1rem 0 1rem;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--oj-core-divider-color);
+}
 
-  .oj-web-applayout-content {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-  }
+.drawer-start .drawer-header h6 {
+  margin: 0;
+  font-weight: 600;
+}
 
-  /* Navigation list styling in drawer */
-  .drawer-content oj-navigation-list ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .drawer-content oj-navigation-list li {
-    border-bottom: 1px solid var(--oj-core-divider-color);
-  }
-
-  .drawer-content oj-navigation-list a {
-    display: block;
-    padding: 1rem;
-    text-decoration: none;
-    color: var(--oj-core-text-color-primary);
-    transition: background-color 0.2s ease;
-  }
-
-  .drawer-content oj-navigation-list a:hover {
-    background-color: var(--oj-core-bg-color-2);
-  }
-
-  .drawer-content oj-navigation-list a:focus {
-    outline: 2px solid var(--oj-core-color-brand-primary);
-    outline-offset: -2px;
-  }
-
+/* Alinear tabs a la derecha */
+#navTabBar .oj-c-tab-bar div[class*="flexbox_flexDirection_row"] {
+  justify-content: flex-end !important;
+}

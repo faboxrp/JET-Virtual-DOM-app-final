@@ -6,17 +6,37 @@
  * @ignore
  */
 import { h } from "preact";
-import { useState } from "preact/hooks";
+import { useState, useEffect } from "preact/hooks";
+import CoreRouter = require('ojs/ojcorerouter');
 import DashboardPage from "../Pages/DashboardPage";
 import IncidentsPage from "../Pages/IncidentsPage";
 import CustomersPage from "../Pages/CustomersPage";
 import AboutPage from "../Pages/AboutPage";
 
 type Props = Readonly<{
-  currentRoute: string;
+  router: CoreRouter<any, any, any, any>;
 }>;
 
-export default function RouterContentContainer({ currentRoute }: Props) {
+export default function RouterContentContainer({ router }: Props) {
+  const [currentRoute, setCurrentRoute] = useState<string>('dashboard');
+
+  useEffect(() => {
+    const handleStateChange = (state: any) => {
+      if (state && state.state) {
+        setCurrentRoute(state.state.path);
+      }
+    };
+
+    const subscription = router.currentState.subscribe(handleStateChange);
+    router.sync();
+
+    return () => {
+      if (subscription && subscription.unsubscribe) {
+        subscription.unsubscribe();
+      }
+    };
+  }, [router]);
+
   const renderCurrentPage = () => {
     switch (currentRoute) {
       case 'dashboard':
@@ -27,16 +47,16 @@ export default function RouterContentContainer({ currentRoute }: Props) {
         return <CustomersPage />;
       case 'about':
         return <AboutPage />;
+      case 'employees':
+        return <div>Employees Page (not implemented yet)</div>;
       default:
         return <DashboardPage />;
     }
   };
 
   return (
-    <div class="oj-web-applayout-content">
-      <div class="oj-web-applayout-max-width">
-        {renderCurrentPage()}
-      </div>
-    </div>
+    <>
+      {renderCurrentPage()}
+    </>
   );
 }
